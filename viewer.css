@@ -1,0 +1,28 @@
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#652440;color-scheme:light;background:#f9e8f2}
+html[data-focus-input=pointer] .shop-viewer :focus{outline:none!important}
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff8fc,#f5d4e7)}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}[hidden]{display:none!important}a{color:inherit}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #ad3272;outline-offset:3px}svg{vertical-align:middle}.skip-link{position:fixed;top:-80px;left:16px;z-index:20;padding:10px;background:white}.skip-link:focus{top:12px}
+#viewport{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px}
+#canvasShell{position:relative;flex:none;max-width:100%;border-radius:10px;box-shadow:0 12px 20px #7b3c5f12}
+#stage{width:100%;height:100%;position:relative;overflow:hidden;border-radius:10px;isolation:isolate;user-select:none;touch-action:manipulation;background:#fff0f8}
+#nodes{position:absolute;inset:0}.scene-node{position:absolute;transform-origin:center}.scene-node[role=button]{cursor:pointer}.scene-node[role=button]:focus-visible{outline:2px dashed #a62d6e;outline-offset:2px;border-radius:3px}.scene-node[role=button]:hover .asset-face{filter:brightness(1.045)}
+.asset-face{position:absolute;inset:0;overflow:hidden;transform-origin:50% 0}.asset-face img{position:absolute;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none}.asset-face[data-motion=lift],.asset-face[data-motion=bounce],.asset-face[data-motion=pulse]{transform-origin:50% 100%}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#fff5fbd9;color:#a63673;margin:0;z-index:5}
+#shopNav{flex-shrink:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;min-height:48px;padding:7px 12px max(7px,env(safe-area-inset-bottom));font-size:13px}
+#shopNav a,#shopNav button{font:inherit;text-decoration:none;background:#fff8fcaa;color:#8a2a5b;border:1px solid #deb5ca;border-radius:7px;padding:6px 12px;white-space:nowrap;box-shadow:inset 0 1px 0 #fff}#shopNav a:hover,#shopNav button:hover{background:#fff}#sceneLink{font-weight:650}.nav-divider{height:17px;width:1px;background:#d4acc1;margin:0 3px}
+#viewerNotice{position:fixed;bottom:62px;left:50%;transform:translateX(-50%);padding:10px 16px;background:#713450;color:white;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .15s;max-width:90vw}#viewerNotice.visible{opacity:1}
+.preview-mode:not(.motion-paused) .asset-face[data-motion=swing]{animation:swing 5s ease-in-out infinite}.preview-mode:not(.motion-paused) .asset-face[data-motion=sway]{animation:sway 6s ease-in-out infinite}.preview-mode:not(.motion-paused) .asset-face[data-motion=curtain]{animation:curtain 7s ease-in-out infinite}.preview-mode:not(.motion-paused) .asset-face[data-motion=glow]{animation:glow 4s ease-in-out infinite}.preview-mode:not(.motion-paused) .asset-face[data-motion=flutter]{animation:flutter 3s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.3deg)}}@keyframes sway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}}@keyframes curtain{0%,100%{transform:skewX(-.35deg)}50%{transform:skewX(.35deg)}}@keyframes glow{0%,100%{opacity:.84}50%{opacity:1}}@keyframes flutter{0%,100%{transform:scaleX(1) rotate(-2deg)}50%{transform:scaleX(.9) rotate(2deg)}}
+@media(max-width:600px){#viewport{padding:4px}#shopNav{gap:5px;padding:8px 8px max(8px,env(safe-area-inset-bottom));font-size:12px}#shopNav a,#shopNav button{padding:7px 9px}.nav-divider{display:none}#stage{border-radius:5px}}
+@media(prefers-reduced-motion:reduce){.asset-face{animation:none!important}*{scroll-behavior:auto!important;transition:none!important}}
+/* Both scenes remain decoded in this document, so entry never visits a loading page. */
+.scene-layer{position:absolute;inset:0;visibility:hidden;opacity:0;pointer-events:none}
+.scene-layer.is-current{visibility:visible;opacity:1;pointer-events:auto}
+.scene-layer:not(.is-current) .asset-face{animation-play-state:paused!important}
+.scene-node[data-asset="shop-owner-v6"]::before{content:"";position:absolute;left:10%;right:12%;bottom:.3%;height:2.2%;border-radius:50%;background:radial-gradient(ellipse,#78566035,transparent 72%);pointer-events:none}
+#stage.is-travelling .scene-layer{pointer-events:none;will-change:transform,opacity}
+#stage.is-travelling .asset-face{animation-play-state:paused!important}
+
+/* Only visible moving cutouts need compositor hints; pause the shop behind dialogs. */
+.scene-layer.is-current .asset-face:is([data-motion=swing],[data-motion=sway],[data-motion=curtain],[data-motion=flutter]){will-change:transform}
+.scene-layer.is-current .asset-face[data-motion=glow]{will-change:opacity}
+.shop-viewer:has(dialog[open]) #stage .asset-face,.shop-viewer.page-hidden #stage .asset-face{animation-play-state:paused!important;will-change:auto}

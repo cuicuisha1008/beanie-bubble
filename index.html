@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6d6e8"><title>Beanie Bubble · 小豆的个人集合店</title>
+<meta name="description" content="逛逛小豆的 Beanie Bubble：看看个人名片、作品视频、项目经历与喜欢的唱片。">
+<script>if(!new URLSearchParams(location.search).has('scene')){const u=new URL(location.href);u.searchParams.set('scene',location.hash?'interior':'exterior');history.replaceState(null,'',u);}</script>
+<script src="input-focus.js?v=1"></script>
+<link rel="stylesheet" href="viewer.css?v=motion-cost-v17"><link rel="stylesheet" href="profile.css"><link rel="stylesheet" href="works.css?v=detail-contained-v1"><link rel="stylesheet" href="memories.css"><link rel="stylesheet" href="music.css?v=frame-fit-v4"><link rel="stylesheet" href="wardrobe.css?v=pointer-focus-v16">
+<link rel="stylesheet" href="lighting.css?v=1"></head>
+<body class="shop-viewer preview-mode">
+<a class="skip-link" href="#shopNav">跳到店铺导航</a>
+<main id="viewport" aria-label="Beanie Bubble 店铺"><div id="canvasShell"><div id="stage" aria-label="点击店里物件探索小豆的个人集合店"><div id="nodes"></div></div></div><p id="loading" role="status">正在开店…</p></main>
+<nav id="shopNav" aria-label="店铺导航">
+<a id="sceneLink" href="?scene=interior">进店逛逛</a><span class="nav-divider" aria-hidden="true"></span>
+<a href="?scene=interior#about" data-room="about">名片</a><a href="?scene=interior#works" data-room="works">作品</a><a href="?scene=interior#memories" data-room="memories">经历</a><a href="?scene=interior#music" data-room="music">唱片</a>
+<a href="?scene=interior#wardrobe" data-room="wardrobe">换装</a>
+<span class="nav-divider" aria-hidden="true"></span><button id="motionToggle" aria-pressed="false">暂停动效</button><button id="fullScreen" aria-label="全屏浏览店铺">全屏</button>
+</nav>
+<div id="viewerNotice" role="status" aria-live="polite"></div>
+<noscript>请启用 JavaScript 来逛店和查看作品。</noscript>
+<script src="manifest.js"></script><script src="ui-assets.js"></script><script src="layouts.js"></script>
+<script src="profile.js" defer></script><script src="works.js?v=detail-contained-v1" defer></script><script src="memories.js?v=entry-walk-v1" defer></script><script src="music-data.js?v=collection-v3" defer></script><script src="music.js?v=frame-fill-v5" defer></script><script src="wardrobe.js?v=14-flare-original" defer></script><script src="viewer.js?v=motion-cost-v17" defer></script>
+<script src="lighting.js?v=1" defer></script>
+</body></html>

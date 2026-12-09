@@ -1,0 +1,43 @@
+/* Pink dressing-room display, using the shop's existing candy-window palette. */
+.wardrobe-window{--wardrobe-ink:#632040;--wardrobe-pink:#e98dbb;position:fixed;margin:0;padding:0;border:2px solid #c86a99;border-radius:13px;color:var(--wardrobe-ink);background:#fbe3ef;overflow:auto;box-shadow:0 15px 42px #60274242;scrollbar-color:#df87b1 #fceaf4;scrollbar-width:thin;overscroll-behavior:contain}
+.wardrobe-window::backdrop{background:#63415450}
+.wardrobe-window[open]{animation:wardrobe-arrive .32s cubic-bezier(.16,1,.3,1)}
+.wardrobe-window *{box-sizing:border-box}.wardrobe-window ::selection{background:#efb3d1;color:#561337}
+.wardrobe-window button{font:inherit;color:inherit;cursor:pointer}.wardrobe-window button:focus-visible{outline:3px solid #853760;outline-offset:4px}
+.wardrobe-titlebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;background:linear-gradient(#fff9fd,#f3b2d2 65%,#e998c0);border-bottom:1px solid #ce82a5;font-size:12px;font-weight:600}
+.wardrobe-titlebar>span{display:flex;align-items:center;gap:7px}.wardrobe-titlebar svg{width:18px;height:18px}
+.wardrobe-close{width:29px;height:27px;display:grid;place-items:center;border:1px solid #c26594;border-radius:5px;background:linear-gradient(#fff9fd,#f3b8d4);box-shadow:inset 0 1px 0 white}
+.wardrobe-toolbar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 24px;background:#fff1f8;border-bottom:1px solid #e5b3cd}
+.wardrobe-toolbar h2{margin:0;font-size:21px;font-weight:650;letter-spacing:.02em}.wardrobe-toolbar>span{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:20px;color:#963a67}
+.wardrobe-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(225px,1fr);gap:0;min-height:375px;background-color:#fde5f3;background-image:radial-gradient(circle,#ffffffa8 1.5px,transparent 2.4px),radial-gradient(circle,#ffffff70 1.5px,transparent 2.4px);background-size:19px 19px;background-position:0 0,9.5px 9.5px;border:7px solid #fff0f7;border-top-width:5px;border-bottom-width:5px}
+.wardrobe-stage{position:relative;min-height:375px;display:flex;justify-content:center;align-items:flex-end;padding:20px 18px 46px;isolation:isolate;overflow:hidden}
+.wardrobe-model{position:relative;z-index:2;display:block;height:clamp(270px,47vh,382px);width:auto;max-width:100%;object-fit:contain;pointer-events:none;user-select:none;transform-origin:50% 100%}
+.wardrobe-pedestal{position:absolute;z-index:1;bottom:26px;width:64%;max-width:265px;height:41px;border-radius:0 0 50% 50% / 0 0 40% 40%;background:linear-gradient(90deg,#c45a90,#ec99c1 38%,#d977a9);box-shadow:0 9px 12px #5b68882b}
+.wardrobe-pedestal::before{content:"";position:absolute;left:0;right:0;top:-16px;height:33px;border-radius:50%;background:linear-gradient(#f8cee2,#e993bd);border:2px solid #eeafd0;box-shadow:inset 0 2px 0 #fff2fa}
+.wardrobe-pedestal::after{content:"";position:absolute;inset:15px 0 8px;border-bottom:2px solid #f7b8d9;border-radius:0 0 50% 50%}
+.wardrobe-look-name{position:absolute;z-index:3;bottom:2px;margin:0;padding:3px 12px;font-size:12px;font-weight:600;color:#64233f}
+.wardrobe-spark{position:absolute;width:27px;height:27px;z-index:1;transform:rotate(45deg);border-radius:1px;background:linear-gradient(45deg,transparent 42%,white 49%,white 52%,transparent 59%),linear-gradient(-45deg,transparent 42%,white 49%,white 52%,transparent 59%);pointer-events:none}
+.wardrobe-spark-one{left:16%;top:17%}.wardrobe-spark-two{right:13%;top:56%;width:18px;height:18px}
+.wardrobe-closet{padding:20px 20px 12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wardrobe-closet h3{margin:0 0 15px;font-size:17px;font-weight:600;color:#582447}.wardrobe-outfits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;width:100%;max-width:250px}
+.wardrobe-outfit{padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px!important;font-weight:600!important;white-space:nowrap}
+.wardrobe-medallion{position:relative;display:block;width:84px;height:84px;border:3px solid #d77ca7;border-radius:50%;background-color:#f9d3e7;background-image:radial-gradient(white 1.3px,transparent 2px);background-size:9px 9px;box-shadow:inset 0 0 0 3px #ffedf7,0 3px 5px #89577923;transition:transform .17s ease-out,border-color .17s ease-out}
+.wardrobe-medallion>img{width:100%;height:100%;padding:5px 13px;object-fit:contain;pointer-events:none;user-select:none}.wardrobe-tick{position:absolute;bottom:-1px;right:-4px;width:22px;height:22px;background:#71284e;color:#fff;border:2px solid #fff4fa;border-radius:50%;display:none;place-items:center}.wardrobe-tick svg{width:14px;height:14px}
+.wardrobe-outfit[aria-pressed=true] .wardrobe-medallion{border-color:#833054;box-shadow:inset 0 0 0 3px #fff4fa,0 4px 7px #89577935}.wardrobe-outfit[aria-pressed=true] .wardrobe-tick{display:grid}.wardrobe-outfit:hover .wardrobe-medallion{transform:translateY(-3px)}
+.wardrobe-status{min-height:30px;margin:12px 0 0;max-width:240px;font-size:12px;line-height:1.5;color:#592541;text-align:center}
+.wardrobe-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px 6px}.wardrobe-footer button{min-height:34px;border:1px solid #c77c9f;border-radius:7px;padding:7px 12px;font-size:12px;background:linear-gradient(#fffafd,#f9d9e9);box-shadow:inset 0 1px 0 white}.wardrobe-footer .wardrobe-done{display:flex;gap:7px;align-items:center;background:linear-gradient(#f5b2d2,#e992bd);border-color:#bd648d;font-weight:650}.wardrobe-done svg{width:16px;height:16px}.wardrobe-footer button:hover,.wardrobe-close:hover{filter:brightness(1.045)}
+.wardrobe-tip{margin:2px 12px 10px;font-size:11px;line-height:1.5;text-align:center;color:#824163}
+.wardrobe-owner{touch-action:none;cursor:grab!important;user-select:none}.wardrobe-owner.is-dragging{cursor:grabbing!important;z-index:90;filter:drop-shadow(0 7px 5px #78416530)}.wardrobe-owner.is-entering-fitting{pointer-events:none;visibility:hidden}.scene-layer.is-fitting-entry .wardrobe-owner{visibility:visible}
+.wardrobe-drop-zone{position:absolute;z-index:89;border:1px solid #db85b2;border-radius:4px;background:transparent;opacity:0;pointer-events:none;transition:opacity .12s,border-color .12s,box-shadow .12s}
+.is-owner-dragging .wardrobe-drop-zone{opacity:.65}.wardrobe-drop-zone.is-active{opacity:1;border-color:#a63872;box-shadow:0 0 0 2px #fff3fa99}
+.is-over-fitting [data-asset=fitting-curtain] .asset-face,.is-fitting-entry [data-asset=fitting-curtain] .asset-face{animation:none!important;transform:scaleX(.83);transform-origin:0 50%;transition:transform .2s ease-out}
+.wardrobe-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@keyframes wardrobe-arrive{from{opacity:.2;transform:translateY(12px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.wardrobe-toolbar{padding:10px 14px}.wardrobe-toolbar h2{font-size:19px}.wardrobe-toolbar>span{font-size:16px}.wardrobe-body{grid-template-columns:minmax(0,1.15fr) minmax(130px,1fr);border-width:4px;min-height:326px}.wardrobe-stage{min-height:326px;padding:12px 6px 43px}.wardrobe-model{height:clamp(260px,42vh,350px)}.wardrobe-closet{padding:14px 7px 5px 2px}.wardrobe-closet h3{font-size:14px;margin-bottom:12px}.wardrobe-outfits{gap:13px 7px}.wardrobe-medallion{width:58px;height:58px;border-width:2px}.wardrobe-medallion>img{padding:4px 9px}.wardrobe-outfit{font-size:11px!important}.wardrobe-status{font-size:11px;margin-top:9px}.wardrobe-footer{padding:9px 10px 5px;gap:8px}.wardrobe-footer button{font-size:11px;padding:7px 8px}.wardrobe-titlebar{font-size:10px}.wardrobe-pedestal{width:85%}}
+@media(max-height:600px) and (min-width:601px){.wardrobe-model{height:260px}.wardrobe-stage,.wardrobe-body{min-height:310px}.wardrobe-medallion{width:64px;height:64px}.wardrobe-outfits{gap:8px 20px}.wardrobe-closet{padding-top:10px}.wardrobe-closet h3{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.wardrobe-window[open]{animation:none}.wardrobe-window *,.wardrobe-drop-zone,[data-asset=fitting-curtain] .asset-face{transition:none!important}}
+
+.scene-layer.is-fitting-entry .wardrobe-owner.is-in-fitting{visibility:hidden}
+
+/* Only keyboard navigation needs a focus marker; never add a line under the feet. */
+.scene-node.wardrobe-owner:focus-visible{outline:2px dashed #a62d6e;outline-offset:2px;border-radius:0}

@@ -1,0 +1,21 @@
+.shop-lighting{flex:none;min-width:0;color:#743552;background:#fff5fbd9;border-top:1px solid #dfbaca;font:12px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.shop-lighting summary{cursor:pointer;padding:8px 16px;text-align:center;font-weight:600;list-style-position:inside}
+.shop-lighting summary::marker{color:#b95385}
+.lighting-body{padding:0 18px 12px;max-width:1000px;margin:auto;max-height:32dvh;overflow:auto}
+.lighting-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.lighting-actions button{font:inherit;color:#743552;border:1px solid #dfbaca;border-radius:6px;background:#fffbfe;padding:4px 10px;cursor:pointer}
+.lighting-actions button[aria-pressed=true]{background:#efc9df}
+.lighting-switch{display:flex;align-items:center;gap:5px;margin-right:6px}
+.lighting-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 20px}
+.lighting-field{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lighting-field>span{display:flex;justify-content:space-between;gap:6px}
+.lighting-field output{font-variant-numeric:tabular-nums;color:#975b78}
+.shop-lighting input[type=range]{width:100%;margin:4px 0;accent-color:#c76b99;min-height:22px;cursor:pointer}
+.shop-lighting input[type=color]{height:28px;width:100%;padding:2px;border:1px solid #dfbaca;background:#fffbfe;border-radius:5px;cursor:pointer}
+.shop-lighting input{accent-color:#c76b99}
+.shop-lighting :focus-visible{outline:2px solid #a53770;outline-offset:2px}
+.lighting-note{font-size:11px;color:#94677e;margin:8px 0 0}
+.shop-light-layer{position:absolute;inset:0;z-index:1500;pointer-events:none;mix-blend-mode:screen}
+#stage.has-shop-glow>#nodes,#stage.has-shop-glow>.scene-layer{filter:url(#shop-bloom-filter)}
+#stage{isolation:isolate}
+@media(max-width:700px){.lighting-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px}.lighting-body{padding:0 12px 10px}.shop-lighting summary{padding:7px 10px}}
